@@ -20,7 +20,7 @@ namespace POFile.Parser
 
 /-- Parse a string of po-comment references. -/
 def parseRefs (ref : String) : List (String × Option Nat) :=
-  ref.splitToList (· = ',') |>.map (·.trimAscii.copy) |>.map fun s =>
+  ref.splitToList (#[',', ' '].contains ·) |>.map (·.trimAscii.copy) |>.filter (!·.isEmpty) |>.map fun s =>
     match s.splitToList (· = ':') with
     | [s']    => (s', none)
     | [s', n] => (s', n.toNat!)
